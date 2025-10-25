@@ -1,0 +1,104 @@
+{
+  "name": "super-angular-schematics",
+  "displayName": "Super-Angular-Schematics",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ngschem.open",
+        "title": "Angular Schematic: Generate a file"
+      },
+      {
+        "command": "ngschem.unitTestFromFile",
+        "title": "Angular Schematic: Create Unit Test (.spec.ts) from file"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ngschem.open",
+          "group": "navigation@1",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "ngschem.unitTestFromFile",
+          "group": "navigation@2",
+          "when": "resourceScheme == file"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Angular Schematic",
+      "properties": {
+        "ngschem.collection": {
+          "type": "string",
+          "default": "@schematics/angular",
+          "description": "Paquete NPM con la colección de schematics (collection.json)."
+        },
+        "ngschem.defaultProjectConfig": {
+          "type": "string",
+          "enum": [
+            "enable",
+            "disable",
+            "enable-default",
+            "disable-default"
+          ],
+          "default": "enable",
+          "description": "Comportamiento por defecto: enable/disable y si queda como default del workspace."
+        },
+        "ngschem.nodeBin": {
+          "type": "string",
+          "default": "npx",
+          "description": "Binario para ejecutar (npx, pnpm dlx, etc.)."
+        },
+        "ngschem.runner": {
+          "type": "string",
+          "enum": ["cli", "schematics", "templates"],
+          "default": "cli",
+          "description": "Estrategia de generación: Angular CLI (ng generate), Schematics CLI o plantillas locales."
+        },
+        "ngschem.workspaceRootFallback": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta fallback si no hay workspace abierto."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "eslint": "^9.36.0",
+    "esbuild": "^0.25.10",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
